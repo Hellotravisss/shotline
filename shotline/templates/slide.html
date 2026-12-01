@@ -60,7 +60,9 @@ __DEVICES__
 // 3. Report to <body data-report> for `shotline check`: shrinking = copy smell,
 //    overflow = bug.
 document.fonts.ready.then(function () {
-  var body = document.body, copyEl = document.querySelector('.copy'), H = innerHeight;
+  // H is the canvas, not the window: headless Chrome's innerHeight can be shorter
+  // than --window-size, which pushed the device-top frame down over the headline.
+  var body = document.body, copyEl = document.querySelector('.copy'), H = body.offsetHeight;
   var gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap'));
   var base = parseFloat(getComputedStyle(document.querySelector('h1')).fontSize), max = copyEl.clientWidth;
   var report = {shrunk: [], overflow: []};
